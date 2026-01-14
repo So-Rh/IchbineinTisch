@@ -1,0 +1,156 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: white;
+  color: black;
+  font-family: 'Times New Roman', Times, serif;
+  overflow-x: hidden;
+}
+
+/* FIXE ÜBERSCHRIFT */
+header {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 10;
+}
+
+header h1 {
+  font-size: 15px;
+  font-weight: normal;
+}
+
+/* SCROLL-RAUM */
+#scroll-space {
+  height: 1800vh; /* Genug Platz für 18 Elemente mit Animationen */
+}
+
+/* FIXER VIEWPORT */
+#viewport {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  overflow: hidden;
+  background: white;
+}
+
+/* LINIEN */
+.line {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 100vh;
+  background: black;
+  transform-origin: center;
+  will-change: transform;
+  z-index: 2;
+}
+
+.line.left {
+  left: 50%;
+  transform: translateX(0);
+}
+
+.line.right {
+  right: 50%;
+  transform: translateX(0);
+}
+
+/* INHALT - Container für Clipping */
+.content-container {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* INHALT */
+.content {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  max-width: 60vw;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  text-align: left;
+  will-change: opacity, transform;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.1s ease-out;
+}
+
+/* TEXT */
+.content.text {
+  width: auto;
+  max-width: 60vw;
+  display: block;
+}
+
+.content.text p {
+  font-size: 100px;
+  font-weight: normal;
+  margin: 0;
+  line-height: 100px;
+  text-align: left;
+  transform-origin: left center;
+  will-change: transform, letter-spacing;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  max-width: 100%;
+  color: black;
+}
+
+/* BILD */
+.content.image {
+  max-width: 60vw;
+  max-height: 80vh;
+  min-width: 400px;
+  min-height: 400px;
+  background-color: #f0f0f0;
+  border: 2px dashed #999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.content.image::before {
+  content: attr(data-placeholder);
+  color: #999;
+  font-size: 1.2rem;
+}
+
+.content.image img {
+  max-width: 100%;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: none;
+  background: transparent;
+}
+
+.content.image.has-image {
+  background-color: transparent;
+  border: none;
+}
+
+.content.image.has-image::before {
+  display: none;
+}
+
+.content.image.has-image img {
+  display: block;
+}
